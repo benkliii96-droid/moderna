@@ -1,4 +1,4 @@
-import type { GameState, TurnState } from './types'
+import type { GameState, TurnState, Winner } from './types'
 
 export function rollDie(): number {
   return Math.floor(Math.random() * 6) + 1
@@ -15,11 +15,12 @@ export function applyTurnScore(current: number, rolls: number[]): number {
   return current + sum
 }
 
-export function describeTurnResult(rolls: number[]): string {
+export function describeTurnResult(current: number, rolls: number[]): string {
   const sum = sumRolls(rolls)
-  if (sum === 12) return `сумма ${sum} → +0`
-  if (sum > 12) return `сумма ${sum} → −${sum}`
-  return `сумма ${sum} → +${sum}`
+  const next = applyTurnScore(current, rolls)
+  if (sum === 12) return `сумма ${sum}: ${current} + 0 = ${next}`
+  if (sum > 12) return `сумма ${sum}: ${current} − ${sum} = ${next}`
+  return `сумма ${sum}: ${current} + ${sum} = ${next}`
 }
 
 export function emptyTurn(): TurnState {
@@ -36,6 +37,12 @@ export function createInitialState(): GameState {
     winner: null,
     status: 'Ваш ход. Бросьте кость (до 3 раз).',
   }
+}
+
+export function decideWinner(playerScore: number, computerScore: number): Winner {
+  if (playerScore > computerScore) return 'player'
+  if (playerScore < computerScore) return 'computer'
+  return 'draw'
 }
 
 export function computerShouldContinue(rolls: number[]): boolean {

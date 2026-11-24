@@ -1,7 +1,4 @@
-export type Phase =
-  | 'player'
-  | 'computer'
-  | 'finished'
+export type Phase = 'player' | 'computer' | 'finished'
 
 export type Winner = 'player' | 'computer' | 'draw'
 

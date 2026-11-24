@@ -15,19 +15,29 @@ export function loadWinners(): WinnerRecord[] {
   }
 }
 
+function persist(list: WinnerRecord[]): WinnerRecord[] {
+  const next = [...list]
+    .sort((a, b) => b.score - a.score)
+    .slice(0, MAX_WINNERS)
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+  return next
+}
+
 export function saveWinner(name: string, score: number): WinnerRecord[] {
   const trimmed = name.trim() || 'Игрок'
-  const next: WinnerRecord[] = [
+  return persist([
     ...loadWinners(),
     {
       name: trimmed.slice(0, 40),
       score,
       date: new Date().toLocaleDateString('ru-RU'),
     },
-  ]
-    .sort((a, b) => b.score - a.score)
-    .slice(0, MAX_WINNERS)
+  ])
+}
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
-  return next
+export function deleteWinner(index: number): WinnerRecord[] {
+  const list = loadWinners()
+  if (index < 0 || index >= list.length) return list
+  list.splice(index, 1)
+  return persist(list)
 }
