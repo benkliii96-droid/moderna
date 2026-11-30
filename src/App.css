@@ -205,15 +205,47 @@ button[type='button']:nth-child(2):hover:not(:disabled) {
 
 .winners ol {
   margin: 0;
-  padding-left: 1.25rem;
+  padding-left: 0;
+  list-style: none;
 }
 
 .winners li {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
   margin-bottom: 0.45rem;
+}
+
+.winners li > span:not(.place) {
+  flex: 1;
+}
+
+.place {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f0f0f0;
+  color: #222;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Первые три места выделяем, чтобы порядок читался сразу */
+.winners li:nth-child(1) .place {
+  background: #ffd766;
+}
+
+.winners li:nth-child(2) .place {
+  background: #dedede;
+}
+
+.winners li:nth-child(3) .place {
+  background: #e8c39e;
 }
 
 .winners .date {

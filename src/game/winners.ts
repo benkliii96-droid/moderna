@@ -9,7 +9,9 @@ export function loadWinners(): WinnerRecord[] {
     if (!raw) return []
     const parsed = JSON.parse(raw) as WinnerRecord[]
     if (!Array.isArray(parsed)) return []
-    return parsed.slice(0, MAX_WINNERS)
+    return parsed
+      .sort((a, b) => b.score - a.score)
+      .slice(0, MAX_WINNERS)
   } catch {
     return []
   }

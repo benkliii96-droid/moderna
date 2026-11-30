@@ -360,6 +360,9 @@ export default function App() {
           <ol>
             {winners.map((w, i) => (
               <li key={`${w.name}-${w.score}-${w.date}-${i}`}>
+                <span className="place" aria-hidden="true">
+                  {i + 1}
+                </span>
                 <span>
                   {w.name} — {w.score}{' '}
                   <span className="date">{w.date}</span>
