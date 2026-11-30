@@ -252,11 +252,6 @@ export default function App() {
     <div className="page">
       <header className="header">
         <h1>Двенадцать Модерн</h1>
-        <p className="rules">
-          До трёх бросков кости. Сумма меньше 12 — прибавляется к текущему
-          счёту, равна 12 — ноль, больше 12 — вычитается из текущего счёта.
-          Затем ход компьютера. Побеждает больший счёт.
-        </p>
         {playerName && (
           <div className="profile">
             <span>

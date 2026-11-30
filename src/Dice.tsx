@@ -375,7 +375,6 @@ export default function Dice({ value, rolling, spinKey, onSettled }: DiceProps) 
     function settleFromEdge(dt: number) {
       const { face } = readFaceUp(die.quaternion)
       tipTarget.copy(quatBringFaceUp(die.quaternion, face))
-      // Минимальный доворот (~до 45°), без кувырков и зависаний.
       const t = 1 - Math.exp(-7 * dt)
       die.quaternion.slerp(tipTarget, t)
       die.quaternion.normalize()
